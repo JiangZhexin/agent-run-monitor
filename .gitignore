@@ -1,0 +1,27 @@
+# Ignore all unlisted root and nested paths by default.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/monitor.py
+!/demo.py
+!/web/
+!/tests/
+/web/*
+!/web/index.html
+!/web/style.css
+!/web/app.js
+/tests/*
+!/tests/test_monitor.py
+
+# Run snapshots, configs, credentials, logs, payloads and private reports.
+/.runtime/
+/runtime/
+/reports/
+/logs/
+/.env
+/.env.*
+*.pem
+*.key
+*.log
+__pycache__/

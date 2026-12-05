@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Run Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Agent Run Monitor</h1>
+      <div class="controls">
+        <span id="connection" class="muted">正在连接…</span>
+        <button id="refresh" type="button">立即刷新</button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section class="panel overview" aria-label="运行概览">
+      <div>
+        <p class="muted">当前阶段</p>
+        <h2 id="phase">等待状态</h2>
+        <p class="multiline" id="summary"></p>
+        <p id="progress-caption" class="muted">等待进程数据</p>
+        <progress id="progress" aria-label="进入终态的进程" hidden></progress>
+      </div>
+      <div>
+        <dl class="stats">
+          <div><dt>运行中</dt><dd id="running">—</dd></div>
+          <div><dt>报告可读</dt><dd id="reports">—</dd></div>
+          <div><dt>异常或取消</dt><dd id="issues">—</dd></div>
+        </dl>
+        <p id="verification">结果验证 · 待确认</p>
+        <p id="verification-summary" class="muted multiline"></p>
+      </div>
+    </section>
+    <div class="section-header">
+      <h2>进程</h2>
+      <label><input id="filter" type="checkbox"> 只看运行中</label>
+    </div>
+    <section id="agents" class="grid" aria-label="进程状态"></section>
+    <div class="bottom">
+      <section class="panel">
+        <h2>最近进展</h2>
+        <ul id="events"></ul>
+      </section>
+      <section class="panel">
+        <h2>输出 tokens</h2>
+        <p id="output" class="total">—</p>
+        <p id="usage-coverage" class="muted"></p>
+        <p id="budget" class="muted"></p>
+        <progress id="budget-progress" aria-label="已知输出占预算" hidden></progress>
+      </section>
+    </div>
+    <p id="updated" class="muted footer"></p>
+  </main>
+  <dialog id="report" aria-labelledby="report-title">
+    <div class="dialog-header">
+      <h2 id="report-title">报告</h2>
+      <button id="close-report" type="button" autofocus>关闭</button>
+    </div>
+    <p id="report-notice" class="muted" hidden></p>
+    <pre id="report-body"></pre>
+  </dialog>
+</body>
+</html>
