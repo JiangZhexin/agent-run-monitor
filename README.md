@@ -1,6 +1,6 @@
 # Agent Run Monitor
 
-用一个本机网页观察并行 agent 的阶段、耗时、结束状态、报告和 API 用量。进程数量、模型、角色和任务阶段由配置与状态文件决定。Python 3.9+ 标准库即可启动，无需安装 Python 或前端依赖包。
+用一个本机网页观察并行 agent 的阶段、耗时、结束状态、报告和 API 用量。进程数量、模型、角色和任务阶段由配置与状态文件决定。需要 Python 3.9 或更高版本，无需额外的 Python 包或前端依赖。
 
 ## 快速启动 / Quick start
 
@@ -78,7 +78,9 @@ GET /api/status    GET /api/report?id=<agent-id>
 | 进程 `report` | 可选报告路径。省略时该进程无报告入口 |
 | `poll_interval_ms` | 轮询周期，默认 3000，允许 500 至 60000 |
 | `stale_after_seconds` | 心跳陈旧阈值，默认 120，允许 0 至 86400。`0` 关闭判定 |
-| `output_budget_tokens` | 可选的计划输出预算，正整数。省略或填 `null`NaN`data_root` 下互不相同的相对路径。可在面板启动后创建具体状态与报告文件。
+| `output_budget_tokens` | 可选的计划输出预算，正整数。省略或填 `null` 时隐藏预算。 |
+
+状态和报告路径使用 `/`，必须是 `data_root` 下互不相同的相对路径。可在面板启动后创建具体状态与报告文件。
 
 ### 单进程状态 JSON
 
